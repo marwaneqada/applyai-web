@@ -127,7 +127,7 @@ function insertionIndex(container: HTMLElement, clientY: number) {
 
 function StatTile({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-[#e1ded1] bg-white px-4 py-3 shadow-sm">
+    <div className="rounded-xl border border-[#dde2db] bg-white px-4 py-3">
       <p className="text-2xl font-semibold text-[#062b1f]">{value}</p>
       <p className="mt-0.5 text-xs font-medium text-[#657167]">{label}</p>
     </div>
@@ -423,7 +423,7 @@ export function ApplicationsBoardView() {
       {actionError ? (
         <p
           aria-live="polite"
-          className="mt-6 rounded-2xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium text-[#8b281f]"
+          className="mt-6 rounded-xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium text-[#8b281f]"
         >
           {actionError}
         </p>
@@ -433,7 +433,7 @@ export function ApplicationsBoardView() {
         <div className="mt-8 flex gap-4 overflow-x-auto pb-4">
           {STATUS_ORDER.map((status) => (
             <div
-              className="h-64 w-[280px] shrink-0 animate-pulse rounded-[24px] border border-[#e8e4d8] bg-white"
+              className="h-64 w-[280px] shrink-0 animate-pulse rounded-xl border border-[#e6eae4] bg-white"
               key={status}
             />
           ))}
@@ -441,10 +441,10 @@ export function ApplicationsBoardView() {
       ) : null}
 
       {loadStatus === "error" ? (
-        <div className="mt-8 rounded-[28px] border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
+        <div className="mt-8 rounded-xl border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
           <p className="text-sm font-medium text-[#8b281f]">{loadError}</p>
           <button
-            className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] shadow-sm transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+            className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
             onClick={() => {
               setLoadStatus("loading");
               void load();
@@ -457,7 +457,7 @@ export function ApplicationsBoardView() {
       ) : null}
 
       {loadStatus === "ready" && board ? (
-        <div className="mt-6 flex flex-wrap gap-2 rounded-2xl border border-[#e1ded1] bg-white p-2" role="tablist" aria-label="Application origin">
+        <div className="mt-6 flex flex-wrap gap-2 rounded-xl border border-[#dde2db] bg-white p-2" role="tablist" aria-label="Application origin">
           {(Object.keys(filterMeta) as ApplicationFilter[]).map((filter) => (
             <button
               aria-selected={applicationFilter === filter}
@@ -483,7 +483,7 @@ export function ApplicationsBoardView() {
             return (
               <section
                 aria-label={meta.label}
-                className={`flex w-[280px] shrink-0 flex-col rounded-[24px] border bg-[#f6f4ec] p-3 transition ${
+                className={`flex w-[280px] shrink-0 flex-col rounded-xl border bg-[#f6f4ec] p-3 transition ${
                   isDropTarget ? "border-[#a6f20f]" : "border-[#e6e2d6]"
                 }`}
                 key={status}
@@ -501,12 +501,12 @@ export function ApplicationsBoardView() {
                 </div>
 
                 <div
-                  className="mt-1 flex min-h-24 flex-1 flex-col gap-2.5 rounded-2xl p-0.5"
+                  className="mt-1 flex min-h-24 flex-1 flex-col gap-2.5 rounded-xl p-0.5"
                   onDragOver={(event) => handleColumnDragOver(event, status)}
                   onDrop={(event) => handleColumnDrop(event, status)}
                 >
                   {cards.length === 0 && !isDropTarget ? (
-                    <p className="rounded-2xl border border-dashed border-[#d8d5c8] px-3 py-6 text-center text-xs text-[#a3a08f]">
+                    <p className="rounded-xl border border-dashed border-[#d8d5c8] px-3 py-6 text-center text-xs text-[#a3a08f]">
                       Nothing here yet
                     </p>
                   ) : null}
@@ -521,7 +521,7 @@ export function ApplicationsBoardView() {
                         ) : null}
 
                         <article
-                          className={`group cursor-grab rounded-2xl border border-[#e1ded1] bg-white p-3.5 shadow-sm transition active:cursor-grabbing ${
+                          className={`group cursor-grab rounded-xl border border-[#dde2db] bg-white p-3.5 transition active:cursor-grabbing ${
                             isDragging ? "opacity-40" : "hover:border-[#cfcbbb]"
                           }`}
                           data-card-id={application.id}
@@ -645,7 +645,7 @@ export function ApplicationsBoardView() {
                 type="button"
               />
               <div
-                className="fixed z-50 overflow-y-auto rounded-2xl border border-[#e1ded1] bg-white p-1.5 shadow-[0_18px_50px_rgba(6,43,31,0.16)]"
+                className="fixed z-50 overflow-y-auto rounded-xl border border-[#dde2db] bg-white p-1.5 shadow-[0_18px_50px_rgba(6,43,31,0.16)]"
                 style={{
                   left: menu.left,
                   maxHeight: menu.maxHeight,

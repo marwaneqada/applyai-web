@@ -336,7 +336,7 @@ export function ResumesView() {
 
       <motion.section
         aria-labelledby="upload-heading"
-        className="mt-8 rounded-[28px] border border-[#e1ded1] bg-white p-6 shadow-sm sm:p-8"
+        className="mt-8 rounded-xl border border-[#dde2db] bg-white p-6 sm:p-8"
         data-tour="resume-upload"
         {...(reduceMotion
           ? {}
@@ -394,9 +394,9 @@ export function ResumesView() {
         </div>
 
         {selectedFile ? (
-          <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-[#e1ded1] bg-[#fbfaf4] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#dde2db] bg-[#fbfaf4] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#405047] shadow-sm">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#405047]">
                 <DocumentIcon />
               </span>
               <div className="min-w-0">
@@ -436,7 +436,7 @@ export function ResumesView() {
         {uploadError ? (
           <p
             aria-live="polite"
-            className="mt-4 rounded-2xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium text-[#8b281f]"
+            className="mt-4 rounded-xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium text-[#8b281f]"
           >
             {uploadError}
           </p>
@@ -461,7 +461,7 @@ export function ResumesView() {
         {actionError ? (
           <p
             aria-live="polite"
-            className="mt-4 rounded-2xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium text-[#8b281f]"
+            className="mt-4 rounded-xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium text-[#8b281f]"
           >
             {actionError}
           </p>
@@ -472,17 +472,17 @@ export function ResumesView() {
             {[0, 1, 2].map((key) => (
               <li
                 key={key}
-                className="h-24 animate-pulse rounded-[24px] border border-[#e8e4d8] bg-white"
+                className="h-24 animate-pulse rounded-xl border border-[#e6eae4] bg-white"
               />
             ))}
           </ul>
         ) : null}
 
         {loadStatus === "error" ? (
-          <div className="mt-4 rounded-[28px] border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
+          <div className="mt-4 rounded-xl border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
             <p className="text-sm font-medium text-[#8b281f]">{loadError}</p>
             <button
-              className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] shadow-sm transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+              className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
               onClick={retry}
               type="button"
             >
@@ -492,7 +492,7 @@ export function ResumesView() {
         ) : null}
 
         {loadStatus === "ready" && resumes.length === 0 ? (
-          <div className="mt-4 rounded-[28px] border border-dashed border-[#d8d5c8] bg-white p-10 text-center">
+          <div className="mt-4 rounded-xl border border-dashed border-[#d8d5c8] bg-white p-10 text-center">
             <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#eef4df] text-[#315000]">
               <DocumentIcon />
             </span>
@@ -525,11 +525,11 @@ export function ResumesView() {
                           initial: { opacity: 0, y: 8 },
                           transition: { duration: 0.28, ease: motionEase },
                         })}
-                    className="rounded-[24px] border border-[#e1ded1] bg-white p-5 shadow-sm"
+                    className="rounded-xl border border-[#dde2db] bg-white p-5"
                   >
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#f2ffd4] text-[#315000]">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#f2ffd4] text-[#315000]">
                           <DocumentIcon />
                         </span>
                         <div className="min-w-0">
@@ -577,7 +577,7 @@ export function ResumesView() {
                         ) : (
                           <button
                             aria-label={`Delete ${resume.original_filename}`}
-                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#e1ded1] px-3 text-xs font-semibold text-[#8b281f] transition hover:border-[#efc8bf] hover:bg-[#fff7f4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#dde2db] px-3 text-xs font-semibold text-[#8b281f] transition hover:border-[#efc8bf] hover:bg-[#fff7f4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
                             onClick={() => setConfirmDeleteId(resume.id)}
                             type="button"
                           >

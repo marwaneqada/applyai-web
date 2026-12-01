@@ -198,13 +198,13 @@ export function MyApplicationsView() {
       {loadStatus === "loading" ? (
         <div className="mt-8 grid gap-3">
           {[0, 1, 2].map((item) => (
-            <div className="h-28 animate-pulse rounded-2xl border border-[#e1ded1] bg-white" key={item} />
+            <div className="h-28 animate-pulse rounded-xl border border-[#dde2db] bg-white" key={item} />
           ))}
         </div>
       ) : null}
 
       {loadStatus === "error" ? (
-        <div className="mt-8 rounded-2xl border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
+        <div className="mt-8 rounded-xl border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
           <p className="text-sm font-medium text-[#8b281f]">{errorMessage}</p>
           <button
             className="mt-4 rounded-full border border-[#d8d5c8] bg-white px-5 py-2.5 text-sm font-semibold text-[#062b1f]"
@@ -221,7 +221,7 @@ export function MyApplicationsView() {
 
       {loadStatus === "ready" ? (
         <>
-          <div className="mt-8 flex flex-wrap gap-2 border-b border-[#e1ded1] pb-4" aria-label="Filter applications by status">
+          <div className="mt-8 flex flex-wrap gap-2 border-b border-[#dde2db] pb-4" aria-label="Filter applications by status">
             <button
               className={`rounded-full px-3.5 py-2 text-sm font-semibold transition ${statusFilter === "all" ? "bg-[#062b1f] text-white" : "bg-white text-[#405047] hover:bg-[#f4f2ea]"}`}
               onClick={() => setStatusFilter("all")}
@@ -242,7 +242,7 @@ export function MyApplicationsView() {
           </div>
 
           {applications.length === 0 ? (
-            <section className="mt-8 rounded-[28px] border border-[#e1ded1] bg-white px-6 py-14 text-center">
+            <section className="mt-8 rounded-xl border border-[#dde2db] bg-white px-6 py-14 text-center">
               <h2 className="text-xl font-semibold text-[#062b1f]">No ApplyAI applications yet</h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#405047]">
                 When you apply to a job through ApplyAI, its hiring status and match analysis will appear here.
@@ -252,11 +252,11 @@ export function MyApplicationsView() {
               </Link>
             </section>
           ) : visibleApplications.length === 0 ? (
-            <p className="mt-8 rounded-2xl border border-[#e1ded1] bg-white p-6 text-center text-sm text-[#405047]">
+            <p className="mt-8 rounded-xl border border-[#dde2db] bg-white p-6 text-center text-sm text-[#405047]">
               No applications in this stage.
             </p>
           ) : (
-            <div className="mt-6 overflow-hidden rounded-[24px] border border-[#e1ded1] bg-white">
+            <div className="mt-6 overflow-hidden rounded-xl border border-[#dde2db] bg-white">
               <ul className="divide-y divide-[#eee9db]">
                 {visibleApplications.map((application) => {
                   const score = application.match?.overall_score;

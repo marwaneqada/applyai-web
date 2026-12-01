@@ -112,7 +112,7 @@ function BoardIcon() {
 function StatTile({ href, label, value }: { href: string; label: string; value: number }) {
   return (
     <Link
-      className="rounded-2xl border border-[#e1ded1] bg-white px-4 py-3 shadow-sm transition hover:border-[#cfcbbb] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+      className="rounded-xl border border-[#dde2db] bg-white px-4 py-3.5 transition hover:border-[#c7cec5] hover:bg-[#f8f9f7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#588100] sm:px-5"
       href={href}
     >
       <p className="text-2xl font-semibold text-[#062b1f]">{value}</p>
@@ -134,10 +134,10 @@ function QuickAction({
 }) {
   return (
     <Link
-      className="group flex items-start gap-3 rounded-[24px] border border-[#e1ded1] bg-white p-5 shadow-sm transition hover:border-[#cfcbbb] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+      className="group flex items-start gap-3 rounded-xl border border-[#dde2db] bg-white p-5 transition hover:border-[#c7cec5] hover:bg-[#f8f9f7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#588100]"
       href={href}
     >
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#f2ffd4] text-[#315000]">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#f2ffd4] text-[#315000]">
         {icon}
       </span>
       <span className="min-w-0">
@@ -158,7 +158,7 @@ function QuickAction({
 function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <section
-      className={`rounded-[28px] border border-[#e1ded1] bg-white p-6 shadow-sm ${className}`}
+      className={`rounded-xl border border-[#dde2db] bg-white p-5 sm:p-6 ${className}`}
     >
       {children}
     </section>
@@ -239,8 +239,9 @@ export function WorkspaceView() {
     applicationTotal === 0;
 
   return (
-    <main className="w-full max-w-[1280px] px-5 py-8 sm:px-6 lg:ml-12 lg:px-0 lg:py-10">
+    <main className="mx-auto w-full max-w-[1440px] px-4 pb-12 sm:px-6 lg:px-8">
       <motion.header
+        className="flex flex-col gap-1.5 py-5 sm:py-6"
         data-tour="workspace-overview"
         {...(reduceMotion
           ? {}
@@ -250,18 +251,18 @@ export function WorkspaceView() {
               transition: { duration: 0.5, ease: motionEase },
             })}
       >
-        <h1 className="text-3xl font-semibold text-[#062b1f]">Candidate overview</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-[#657167]">
+        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#112c23]">Candidate overview</h1>
+        <p className="max-w-2xl text-sm leading-6 text-[#6a756d]">
           Track your resumes, analyses and applications in one place.
         </p>
       </motion.header>
 
       <div
-        className="mt-6 flex flex-col gap-4 rounded-[28px] border border-[#d9e9c5] bg-[#f2ffd4] p-6 sm:flex-row sm:items-center sm:justify-between"
+        className="flex flex-col gap-4 rounded-xl border border-[#d9e9c5] bg-[#f2ffd4] p-5 sm:flex-row sm:items-center sm:justify-between"
         data-tour="wk-guide"
       >
         <div className="flex items-start gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#062b1f] text-[#a6f20f]">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#062b1f] text-[#a6f20f]">
             <svg
               aria-hidden="true"
               className="h-5 w-5"
@@ -301,20 +302,20 @@ export function WorkspaceView() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[0, 1, 2, 3].map((key) => (
               <div
-                className="h-20 animate-pulse rounded-2xl border border-[#e8e4d8] bg-white"
+                className="h-20 animate-pulse rounded-xl border border-[#e1e5df] bg-white"
                 key={key}
               />
             ))}
           </div>
-          <div className="h-40 animate-pulse rounded-[28px] border border-[#e8e4d8] bg-white" />
+          <div className="h-40 animate-pulse rounded-xl border border-[#e1e5df] bg-white" />
         </div>
       ) : null}
 
       {status === "error" ? (
-        <div className="mt-8 rounded-[28px] border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
+        <div className="mt-8 rounded-xl border border-[#e8c8c0] bg-[#fff8f6] p-6 text-center">
           <p className="text-sm font-medium text-[#8b281f]">{error}</p>
           <button
-            className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] shadow-sm transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+            className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
             onClick={() => {
               setStatus("loading");
               void load();
@@ -354,7 +355,7 @@ export function WorkspaceView() {
               },
             ].map((step, index) => (
               <li
-                className="flex flex-wrap items-center gap-4 rounded-2xl border border-[#e8e4d8] bg-[#fbfaf4] p-4"
+                className="flex flex-wrap items-center gap-4 rounded-lg border border-[#e6eae4] bg-[#f8f9f7] p-4"
                 key={step.title}
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#062b1f] text-sm font-semibold text-[#f7f5ec]">
@@ -422,55 +423,62 @@ export function WorkspaceView() {
             <Panel className="lg:col-span-2">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-semibold text-[#062b1f]">
-                  Recent analyses
+                  Recent ApplyAI applications
                 </h2>
                 <Link
                   className="text-sm font-semibold text-[#588100] transition hover:text-[#3f5e00]"
-                  href="/app/analyses"
+                  href="/app/applications"
                 >
                   View all
                 </Link>
               </div>
+              <p className="mt-1 text-xs leading-5 text-[#6a756d]">
+                Hiring stages and match results for jobs submitted through ApplyAI.
+              </p>
 
-              {recentAnalyses.length === 0 ? (
-                <p className="mt-4 text-sm text-[#657167]">No analyses yet.</p>
+              {recentApplications.length === 0 ? (
+                <p className="mt-4 text-sm text-[#657167]">Applications submitted through ApplyAI will appear here.</p>
               ) : (
                 <ul className="mt-4 grid gap-2.5">
-                  {recentAnalyses.map((analysis) => {
-                    const score = analysis.result?.overall_score;
+                  {recentApplications.map((application) => {
+                    const score = application.match?.overall_score;
                     const hasScore =
-                      analysis.status === "completed" &&
+                      application.match?.status === "completed" &&
                       typeof score === "number";
 
                     return (
-                      <li key={analysis.id}>
+                      <li key={application.id}>
                         <Link
-                          className="flex items-center justify-between gap-3 rounded-2xl border border-[#e8e4d8] bg-[#fbfaf4] px-4 py-3 transition hover:border-[#cfcbbb] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
-                          href={`/app/analyses/${analysis.id}`}
+                          className="group flex items-center gap-3 rounded-lg border border-[#e6eae4] bg-[#f8f9f7] px-4 py-3 transition hover:border-[#c7cec5] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#588100]"
+                          href={`/app/applications?application_id=${application.id}`}
                         >
-                          <div className="min-w-0">
+                          <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-[#edf3e8] text-sm font-semibold text-[#315b18]">
+                            {application.company_name.trim().charAt(0).toUpperCase() || "?"}
+                          </span>
+                          <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-semibold text-[#062b1f]">
-                              {analysis.job_title}
+                              {application.job_title}
                             </p>
                             <p className="mt-0.5 truncate text-xs text-[#657167]">
-                              {analysis.company_name
-                                ? analysis.company_name
+                              {application.company_name
+                                ? application.company_name
                                 : "No company"}
-                              {formatDate(analysis.created_at)
-                                ? ` · ${formatDate(analysis.created_at)}`
+                              {formatDate(application.created_at)
+                                ? ` · ${formatDate(application.created_at)}`
                                 : ""}
                             </p>
                           </div>
-                          <div className="flex shrink-0 items-center gap-2.5">
+                          <div className="flex shrink-0 items-center gap-2">
                             {hasScore ? (
                               <span
-                                className={`inline-flex items-baseline gap-0.5 rounded-full border px-3 py-1 text-xs font-semibold ${scoreBand(score).chip}`}
+                                className={`hidden h-7 w-24 items-center justify-center rounded-md border px-2 text-xs font-semibold leading-none sm:inline-flex ${matchScoreClass(score)}`}
                               >
-                                <span className="text-sm">{Math.round(score)}</span>
-                                <span className="opacity-70">/100</span>
+                                {Math.round(score)}% match
                               </span>
                             ) : null}
-                            <AnalysisStatusBadge status={analysis.status} />
+                            <span className={`inline-flex h-7 w-20 items-center justify-center rounded-md border px-2 text-xs font-semibold leading-none ${statusMeta[application.status].chipClassName}`}>
+                              {statusMeta[application.status].label}
+                            </span>
                           </div>
                         </Link>
                       </li>
@@ -479,51 +487,60 @@ export function WorkspaceView() {
                 </ul>
               )}
 
-              <div className="mt-6 border-t border-[#eee9db] pt-5">
+            </Panel>
+
+              <Panel className="bg-[#f7f9fb] lg:col-span-3">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-semibold text-[#062b1f]">Recent ApplyAI applications</h3>
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#eef6fb] text-[#215273]"><SparkIcon /></span>
+                    <div>
+                      <h3 className="text-base font-semibold text-[#062b1f]">Recent resume analyses</h3>
+                      <p className="mt-0.5 text-xs text-[#6a756d]">Private preparation before you submit an application.</p>
+                    </div>
+                  </div>
                   <Link
                     className="text-xs font-semibold text-[#588100] transition hover:text-[#3f5e00]"
-                    href="/app/applications"
+                    href="/app/analyses"
                   >
-                    View all
+                    View all analyses
                   </Link>
                 </div>
-                {recentApplications.length === 0 ? (
-                  <p className="mt-3 text-sm text-[#657167]">Applications submitted through ApplyAI will appear here.</p>
+                {recentAnalyses.length === 0 ? (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#dfe6e9] pt-4">
+                    <p className="text-sm text-[#657167]">No resume analyses yet.</p>
+                    <Link className="text-sm font-semibold text-[#3f711d] hover:text-[#24490f]" href="/app/analyses/new">Run an analysis</Link>
+                  </div>
                 ) : (
-                  <ul className="mt-3 grid gap-2.5">
-                    {recentApplications.map((application) => {
-                      const score = application.match?.overall_score;
+                  <ul className="mt-4 grid gap-3 border-t border-[#dfe6e9] pt-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {recentAnalyses.map((analysis) => {
+                      const score = analysis.result?.overall_score;
                       const hasScore =
-                        application.match?.status === "completed" &&
+                        analysis.status === "completed" &&
                         typeof score === "number";
 
                       return (
-                      <li key={application.id}>
+                      <li key={analysis.id}>
                         <Link
-                          className="flex items-center justify-between gap-3 rounded-2xl border border-[#e8e4d8] bg-[#fbfaf4] px-4 py-3 transition hover:border-[#cfcbbb] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
-                          href={`/app/applications?application_id=${application.id}`}
+                          className="flex h-full flex-col justify-between rounded-lg bg-white px-4 py-3 transition hover:bg-[#eef3f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#588100]"
+                          href={`/app/analyses/${analysis.id}`}
                         >
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-[#062b1f]">{application.job_title}</p>
-                            <p className="mt-0.5 truncate text-xs text-[#657167]">{application.company_name}</p>
+                            <p className="truncate text-sm font-semibold text-[#062b1f]">{analysis.job_title}</p>
+                            <p className="mt-0.5 truncate text-xs text-[#657167]">{analysis.company_name || "No company"}</p>
                           </div>
-                          {hasScore ? (
-                            <span className={`inline-flex shrink-0 items-baseline gap-0.5 rounded-full border px-3 py-1 text-xs font-semibold ${matchScoreClass(score)}`}>
-                              <span className="text-sm">{Math.round(score)}</span><span className="opacity-70">/100</span>
-                            </span>
-                          ) : null}
+                          <div className="mt-4 flex items-center justify-between gap-2">
+                            <AnalysisStatusBadge status={analysis.status} />
+                            {hasScore ? <span className={`rounded-md border px-2 py-1 text-xs font-semibold ${scoreBand(score).chip}`}>{Math.round(score)}/100</span> : null}
+                          </div>
                         </Link>
                       </li>
                       );
                     })}
                   </ul>
                 )}
-              </div>
-            </Panel>
+              </Panel>
 
-            <Panel>
+            <Panel className="lg:col-start-3 lg:row-start-1">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-semibold text-[#062b1f]">Pipeline</h2>
                 <Link

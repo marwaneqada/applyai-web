@@ -181,7 +181,7 @@ function ProfileInput({
         {...props}
         aria-describedby={describedBy}
         aria-invalid={Boolean(error)}
-        className={`mt-2 h-12 w-full rounded-2xl border bg-[#fbfaf4] px-4 text-sm font-medium text-[#062b1f] outline-none transition placeholder:text-[#657167] focus:border-[#588100] focus:bg-white focus:ring-4 focus:ring-[#a6f20f]/20 ${
+        className={`mt-2 h-12 w-full rounded-xl border bg-[#fbfaf4] px-4 text-sm font-medium text-[#062b1f] outline-none transition placeholder:text-[#657167] focus:border-[#588100] focus:bg-white focus:ring-4 focus:ring-[#a6f20f]/20 ${
           error ? "border-[#b33a2b]" : "border-[#d8d5c8]"
         }`}
         id={name}
@@ -242,7 +242,7 @@ function TagListInput({
         {description}
       </p>
       <div
-        className={`mt-2 rounded-2xl border bg-[#fbfaf4] p-2 transition focus-within:border-[#588100] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#a6f20f]/20 ${
+        className={`mt-2 rounded-xl border bg-[#fbfaf4] p-2 transition focus-within:border-[#588100] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#a6f20f]/20 ${
           error ? "border-[#b33a2b]" : "border-[#d8d5c8]"
         }`}
       >
@@ -359,8 +359,8 @@ function ProfileSkeleton() {
       />
       <div className="mt-3 h-5 w-full max-w-md animate-pulse rounded-lg bg-[#e8e4d8]" />
       <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
-        <div className="h-[620px] animate-pulse rounded-[28px] border border-[#e8e4d8] bg-white" />
-        <div className="h-52 animate-pulse rounded-[28px] border border-[#e8e4d8] bg-white" />
+        <div className="h-[620px] animate-pulse rounded-xl border border-[#e6eae4] bg-white" />
+        <div className="h-52 animate-pulse rounded-xl border border-[#e6eae4] bg-white" />
       </div>
     </main>
   );
@@ -396,15 +396,15 @@ function ProfileOverview({
 
   return (
     <section
-      className="overflow-hidden rounded-[28px] border border-[#e1ded1] bg-white shadow-sm"
+      className="overflow-hidden rounded-xl border border-[#dde2db] bg-white"
       data-tour="profile-overview"
     >
-      <div className="border-b border-[#e8e4d8] bg-[#eff3df] px-6 py-7 sm:px-8">
+      <div className="border-b border-[#e6eae4] bg-[#eff3df] px-6 py-7 sm:px-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex min-w-0 items-center gap-4">
             <div
               aria-hidden="true"
-              className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#062b1f] text-xl font-semibold text-[#f7f5ec]"
+              className="grid size-14 shrink-0 place-items-center rounded-xl bg-[#062b1f] text-xl font-semibold text-[#f7f5ec]"
             >
               {profileInitial}
             </div>
@@ -419,7 +419,7 @@ function ProfileOverview({
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[#3f5e00] shadow-sm">
+            <span className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[#3f5e00]">
               {displayAvailability(values.availability)}
             </span>
             <button
@@ -442,7 +442,7 @@ function ProfileOverview({
             {values.professional_summary || "Add a short summary to introduce your professional focus."}
           </p>
 
-          <div className="mt-7 border-t border-[#e8e4d8] pt-6">
+          <div className="mt-7 border-t border-[#e6eae4] pt-6">
             <h3 className="text-base font-semibold text-[#062b1f]">Contact</h3>
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
@@ -459,7 +459,7 @@ function ProfileOverview({
           </div>
 
           {profileLinks.length ? (
-            <div className="mt-7 border-t border-[#e8e4d8] pt-6">
+            <div className="mt-7 border-t border-[#e6eae4] pt-6">
               <h3 className="text-base font-semibold text-[#062b1f]">Links</h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {profileLinks.map((link) => (
@@ -701,7 +701,7 @@ export function CandidateProfileView() {
     return (
       <main className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-6 lg:px-8">
         <section
-          className="rounded-[28px] border border-[#efc8bf] bg-[#fff7f4] p-6 text-center"
+          className="rounded-xl border border-[#efc8bf] bg-[#fff7f4] p-6 text-center"
           data-tour="profile-overview"
         >
           <h1 className="text-xl font-semibold text-[#062b1f]">Profile unavailable</h1>
@@ -743,7 +743,7 @@ export function CandidateProfileView() {
       <div className="mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
         {isEditing ? (
         <form
-          className="rounded-[28px] border border-[#e1ded1] bg-white p-6 shadow-sm sm:p-8"
+          className="rounded-xl border border-[#dde2db] bg-white p-6 sm:p-8"
           data-tour="profile-overview"
           noValidate
           onSubmit={handleSubmit}
@@ -811,7 +811,7 @@ export function CandidateProfileView() {
               <textarea
                 aria-describedby={`summary-hint${fieldErrors.professional_summary ? " professional_summary-error" : ""}`}
                 aria-invalid={Boolean(fieldErrors.professional_summary)}
-                className={`mt-2 min-h-36 w-full resize-y rounded-2xl border bg-[#fbfaf4] px-4 py-3 text-sm font-medium leading-6 text-[#062b1f] outline-none transition placeholder:text-[#657167] focus:border-[#588100] focus:bg-white focus:ring-4 focus:ring-[#a6f20f]/20 ${
+                className={`mt-2 min-h-36 w-full resize-y rounded-xl border bg-[#fbfaf4] px-4 py-3 text-sm font-medium leading-6 text-[#062b1f] outline-none transition placeholder:text-[#657167] focus:border-[#588100] focus:bg-white focus:ring-4 focus:ring-[#a6f20f]/20 ${
                   fieldErrors.professional_summary
                     ? "border-[#b33a2b]"
                     : "border-[#d8d5c8]"
@@ -905,7 +905,7 @@ export function CandidateProfileView() {
                     return (
                       <button
                         aria-pressed={selected}
-                        className={`min-h-12 rounded-2xl border px-4 py-2 text-left text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#588100] ${
+                        className={`min-h-12 rounded-xl border px-4 py-2 text-left text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#588100] ${
                           selected
                             ? "border-[#588100] bg-[#eff9d1] text-[#20332a]"
                             : "border-[#d8d5c8] bg-white text-[#405047] hover:border-[#b7b29f] hover:bg-[#fbfaf4]"
@@ -975,7 +975,7 @@ export function CandidateProfileView() {
             ) : null}
           </div>
 
-          <div className="mt-3 flex flex-col-reverse gap-3 border-t border-[#e8e4d8] pt-6 sm:flex-row sm:items-center sm:justify-end">
+          <div className="mt-3 flex flex-col-reverse gap-3 border-t border-[#e6eae4] pt-6 sm:flex-row sm:items-center sm:justify-end">
             <button
               className="inline-flex h-11 items-center justify-center rounded-full border border-[#d8d5c8] bg-white px-5 text-sm font-semibold text-[#405047] transition hover:border-[#b7b29f] hover:bg-[#fbfaf4] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
               disabled={!isDirty || isSaving}
@@ -1004,8 +1004,8 @@ export function CandidateProfileView() {
           />
         )}
 
-        <aside className="rounded-[28px] border border-[#e1ded1] bg-white p-6 shadow-sm lg:sticky lg:top-6">
-          <div className="rounded-2xl bg-[#eff3df] p-4">
+        <aside className="rounded-xl border border-[#dde2db] bg-white p-6 lg:sticky lg:top-6">
+          <div className="rounded-xl bg-[#eff3df] p-4">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-base font-semibold text-[#062b1f]">Profile readiness</h2>
               <span className="text-sm font-semibold text-[#3f5e00]">{completedSections}/4</span>
@@ -1042,7 +1042,7 @@ export function CandidateProfileView() {
               <dd className="mt-1 text-sm font-medium text-[#20332a]">Candidate</dd>
             </div>
           </dl>
-          <p className="mt-5 border-t border-[#e8e4d8] pt-5 text-sm leading-6 text-[#657167]">
+          <p className="mt-5 border-t border-[#e6eae4] pt-5 text-sm leading-6 text-[#657167]">
             Email changes are handled separately because they affect how you sign in.
           </p>
         </aside>

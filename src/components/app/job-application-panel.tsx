@@ -121,7 +121,7 @@ export function JobApplicationPanel({
 
   return (
     <form
-      className="mb-7 rounded-[20px] border border-[#d8d5c8] bg-[#fbfaf4] p-5 sm:p-6"
+      className="mb-7 rounded-xl border border-[#d8d5c8] bg-[#fbfaf4] p-5 sm:p-6"
       onSubmit={submit}
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
@@ -160,7 +160,7 @@ export function JobApplicationPanel({
                   className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition ${
                     selected
                       ? "border-[#7ba329] bg-[#eff9d1]"
-                      : "border-[#e1ded1] bg-white hover:border-[#b7b29f]"
+                      : "border-[#dde2db] bg-white hover:border-[#b7b29f]"
                   }`}
                   key={resume.id}
                 >

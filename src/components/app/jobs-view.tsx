@@ -222,7 +222,7 @@ function FilterSelect({
       {isOpen ? (
         <div
           aria-label={label}
-          className="absolute left-0 top-[calc(100%+0.5rem)] z-30 w-[min(17rem,calc(100vw-2.5rem))] rounded-2xl border border-[#dedacd] bg-white p-1.5 shadow-[0_18px_45px_rgba(6,43,31,0.16)]"
+          className="absolute left-0 top-[calc(100%+0.5rem)] z-30 w-[min(17rem,calc(100vw-2.5rem))] rounded-xl border border-[#dedacd] bg-white p-1.5 shadow-[0_18px_45px_rgba(6,43,31,0.16)]"
           role="menu"
         >
           <p className="px-3 pb-1.5 pt-2 text-xs font-semibold text-[#657167]">
@@ -527,7 +527,7 @@ export function JobsView({ publicMode = false }: { publicMode?: boolean }) {
       </header>
 
       <form
-        className="mt-6 rounded-[24px] border border-[#e1ded1] bg-white p-4 shadow-sm sm:p-5"
+        className="mt-6 rounded-xl border border-[#dde2db] bg-white p-4 sm:p-5"
         data-tour="jobs-search"
         onSubmit={submitFilters}
       >
@@ -662,7 +662,7 @@ export function JobsView({ publicMode = false }: { publicMode?: boolean }) {
 
       {error ? (
         <div
-          className="mt-5 rounded-2xl border border-[#efc8bf] bg-[#fff7f4] p-4 text-sm font-semibold text-[#9f2f22]"
+          className="mt-5 rounded-xl border border-[#efc8bf] bg-[#fff7f4] p-4 text-sm font-semibold text-[#9f2f22]"
           role="alert"
         >
           {error}
@@ -671,7 +671,7 @@ export function JobsView({ publicMode = false }: { publicMode?: boolean }) {
 
       {successMessage ? (
         <div
-          className="mt-5 flex items-start gap-3 rounded-2xl border border-[#cfe39b] bg-[#f2fbdc] p-4 text-sm text-[#315000]"
+          className="mt-5 flex items-start gap-3 rounded-xl border border-[#cfe39b] bg-[#f2fbdc] p-4 text-sm text-[#315000]"
           role="status"
         >
           <span
@@ -690,7 +690,7 @@ export function JobsView({ publicMode = false }: { publicMode?: boolean }) {
       <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(300px,0.72fr)_minmax(0,1.28fr)]">
         <section
           aria-label="Job results"
-          className="rounded-[24px] border border-[#e1ded1] bg-white p-3 shadow-sm"
+          className="rounded-xl border border-[#dde2db] bg-white p-3"
         >
           <div className="flex items-center justify-between px-3 py-2">
             <h2 className="text-sm font-semibold text-[#20332a]" aria-live="polite">
@@ -708,15 +708,15 @@ export function JobsView({ publicMode = false }: { publicMode?: boolean }) {
           <div className="max-h-[660px] space-y-2 overflow-y-auto pr-1">
             {isLoading ? (
               <>
-                <div className="h-36 animate-pulse rounded-2xl bg-[#eff3df]" />
-                <div className="h-36 animate-pulse rounded-2xl bg-[#eff3df]" />
-                <div className="h-36 animate-pulse rounded-2xl bg-[#eff3df]" />
+                <div className="h-36 animate-pulse rounded-xl bg-[#eff3df]" />
+                <div className="h-36 animate-pulse rounded-xl bg-[#eff3df]" />
+                <div className="h-36 animate-pulse rounded-xl bg-[#eff3df]" />
               </>
             ) : (
               jobs.map((job) => (
                 <button
                   aria-pressed={selectedJob?.id === job.id}
-                  className={`w-full rounded-2xl border p-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#588100] ${
+                  className={`w-full rounded-xl border p-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#588100] ${
                     selectedJob?.id === job.id
                       ? "border-[#588100] bg-[#eff9d1]"
                       : "border-transparent hover:border-[#d8d5c8] hover:bg-[#fbfaf4]"
@@ -799,12 +799,12 @@ export function JobsView({ publicMode = false }: { publicMode?: boolean }) {
           />
         </section>
 
-        <section className="min-h-[520px] overflow-hidden rounded-[24px] border border-[#e1ded1] bg-white shadow-sm">
+        <section className="min-h-[520px] overflow-hidden rounded-xl border border-[#dde2db] bg-white">
           {isLoading ? (
             <div className="h-full min-h-[520px] animate-pulse bg-[#eff3df]" />
           ) : selectedJob ? (
             <>
-              <header className="border-b border-[#e8e4d8] bg-[#f7f9ee] p-6 sm:p-8">
+              <header className="border-b border-[#e6eae4] bg-[#f7f9ee] p-6 sm:p-8">
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-[#588100]">

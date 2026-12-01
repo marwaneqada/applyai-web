@@ -156,7 +156,7 @@ export function AnalysesListView() {
         <ul className="mt-8 grid gap-3">
           {[0, 1, 2].map((key) => (
             <li
-              className="h-24 animate-pulse rounded-[24px] border border-[#e8e4d8] bg-white"
+              className="h-24 animate-pulse rounded-xl border border-[#e6eae4] bg-white"
               key={key}
             />
           ))}
@@ -164,10 +164,10 @@ export function AnalysesListView() {
       ) : null}
 
       {loadStatus === "error" ? (
-        <div className="mt-8 rounded-[28px] border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
+        <div className="mt-8 rounded-xl border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
           <p className="text-sm font-medium text-[#8b281f]">{loadError}</p>
           <button
-            className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] shadow-sm transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+            className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
             onClick={retry}
             type="button"
           >
@@ -177,7 +177,7 @@ export function AnalysesListView() {
       ) : null}
 
       {loadStatus === "ready" && analyses.length === 0 ? (
-        <div className="mt-8 rounded-[28px] border border-dashed border-[#d8d5c8] bg-white p-10 text-center">
+        <div className="mt-8 rounded-xl border border-dashed border-[#d8d5c8] bg-white p-10 text-center">
           <h2 className="text-base font-semibold text-[#062b1f]">
             No analyses yet
           </h2>
@@ -203,7 +203,7 @@ export function AnalysesListView() {
                       transition: { duration: 0.28, ease: motionEase },
                     })}
               >
-                <div className="rounded-[24px] border border-[#e1ded1] bg-white p-5 shadow-sm transition hover:border-[#cfcbbb] hover:shadow-md">
+                <div className="rounded-xl border border-[#dde2db] bg-white p-5 transition hover:border-[#cfcbbb]">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <Link
                       className="min-w-0 flex-1 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a6f20f]"

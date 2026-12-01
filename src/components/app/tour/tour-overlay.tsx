@@ -53,7 +53,7 @@ function LoadingStep({
 }) {
   return (
     <div className="pointer-events-auto fixed inset-0 grid place-items-center bg-[#062b1f]/55 px-5">
-      <div className="w-full max-w-sm rounded-2xl border border-[#e1ded1] bg-white p-5 shadow-[0_24px_70px_rgba(6,43,31,0.28)]">
+      <div className="w-full max-w-sm rounded-xl border border-[#dde2db] bg-white p-5 shadow-[0_24px_70px_rgba(6,43,31,0.28)]">
         <div className="flex items-center gap-3">
           <span
             className={`h-4 w-4 shrink-0 rounded-full border-2 border-[#d9e9c5] border-t-[#588100] ${
@@ -387,7 +387,7 @@ export function TourOverlay() {
       )}
 
       <div
-        className="pointer-events-auto rounded-2xl border border-[#e1ded1] bg-white p-5 shadow-[0_24px_70px_rgba(6,43,31,0.28)]"
+        className="pointer-events-auto rounded-xl border border-[#dde2db] bg-white p-5 shadow-[0_24px_70px_rgba(6,43,31,0.28)]"
         style={tooltipStyle}
       >
         <div className="flex items-center justify-between gap-4">

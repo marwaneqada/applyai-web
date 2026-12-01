@@ -29,7 +29,7 @@ function Section({
 }) {
   return (
     <motion.section
-      className={`rounded-[28px] border border-[#e1ded1] bg-white p-6 shadow-sm sm:p-7 ${className}`}
+      className={`rounded-xl border border-[#dde2db] bg-white p-6 sm:p-7 ${className}`}
       {...(reduceMotion
         ? {}
         : {
@@ -55,7 +55,7 @@ function CopyButton({ label, text }: { label: string; text: string }) {
   return (
     <button
       aria-label={label}
-      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-4 text-xs font-semibold text-[#062b1f] shadow-sm transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-4 text-xs font-semibold text-[#062b1f] transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
       onClick={() => void copy(text)}
       type="button"
     >
@@ -218,7 +218,7 @@ export function AnalysisResults({ result }: { result: AnalysisResult }) {
 
               return (
                 <li
-                  className="rounded-2xl border border-[#e8e4d8] bg-[#fbfaf4] p-4"
+                  className="rounded-xl border border-[#e6eae4] bg-[#fbfaf4] p-4"
                   key={`${gap.skill}-${index}`}
                 >
                   <div className="flex flex-wrap items-center gap-2">
@@ -255,7 +255,7 @@ export function AnalysisResults({ result }: { result: AnalysisResult }) {
           <ul className="mt-4 grid gap-4">
             {visibleBullets.map((bullet, index) => (
               <li
-                className="overflow-hidden rounded-2xl border border-[#e8e4d8]"
+                className="overflow-hidden rounded-xl border border-[#e6eae4]"
                 key={`bullet-${index}`}
               >
                 <div className="bg-[#fbfaf4] px-4 py-3">
@@ -266,7 +266,7 @@ export function AnalysisResults({ result }: { result: AnalysisResult }) {
                     {bullet.original}
                   </p>
                 </div>
-                <div className="border-t border-[#e8e4d8] border-l-4 border-l-[#a6f20f] bg-white px-4 py-3">
+                <div className="border-t border-[#e6eae4] border-l-4 border-l-[#a6f20f] bg-white px-4 py-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-[#315000]">
@@ -288,7 +288,7 @@ export function AnalysisResults({ result }: { result: AnalysisResult }) {
           {hiddenBulletCount > 0 ? (
             <div className="mt-4 flex justify-center">
               <button
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] shadow-sm transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
                 onClick={() => setShowAllBullets((current) => !current)}
                 type="button"
               >
@@ -307,7 +307,7 @@ export function AnalysisResults({ result }: { result: AnalysisResult }) {
             <SectionTitle>Cover letter</SectionTitle>
             <CopyButton label="Copy cover letter" text={result.cover_letter} />
           </div>
-          <div className="mt-4 rounded-2xl border border-[#e8e4d8] bg-[#fbfaf4] p-5">
+          <div className="mt-4 rounded-xl border border-[#e6eae4] bg-[#fbfaf4] p-5">
             <p className="whitespace-pre-wrap text-sm leading-7 text-[#20332a]">
               {result.cover_letter}
             </p>

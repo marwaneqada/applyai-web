@@ -34,8 +34,8 @@ const navItemsWithIcons = [
 
 function LoadingScreen() {
   return (
-    <main className="grid min-h-screen place-items-center bg-[#fbfaf4] px-5 text-[#062b1f]">
-      <div className="rounded-[28px] border border-[#e1ded1] bg-white px-8 py-6 text-center shadow-sm">
+    <main className="grid min-h-screen place-items-center bg-[#f7f8f5] px-5 text-[#062b1f]">
+      <div className="rounded-xl border border-[#dde2db] bg-white px-8 py-6 text-center">
         <ApplyAiLogo className="justify-center" href="/login" />
         <p className="mt-4 text-sm font-medium text-[#657167]">Checking your session...</p>
       </div>
@@ -107,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfaf4] text-[#062b1f]">
+    <div className="min-h-screen bg-[#f7f8f5] text-[#062b1f]">
       <div className="flex min-h-screen">
         <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-[#e2e6e0] bg-[#f3f5f1] lg:flex" aria-label="Candidate workspace navigation">
           <div className="flex h-16 shrink-0 items-center border-b border-[#e2e6e0] px-7">
@@ -133,7 +133,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </aside>
 
         <div className="min-w-0 flex-1">
-          <header className="sticky top-0 z-20 h-16 border-b border-[#e8e4d8]/80 bg-[#fbfaf4]/95">
+          <header className="sticky top-0 z-20 h-16 border-b border-[#dde2db] bg-white/95 backdrop-blur">
             <div className="flex h-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
               <div className="flex min-w-0 items-center gap-4 lg:hidden"><ApplyAiLogo href="/app" /></div>
               <div className="ml-auto flex items-center gap-1" ref={accountMenuRef}>
@@ -142,7 +142,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   aria-label="Open account menu"
                   aria-expanded={isAccountMenuOpen}
                   aria-haspopup="menu"
-                  className="flex h-10 shrink-0 items-center gap-2 rounded-full px-1.5 text-left whitespace-nowrap transition hover:bg-[#eff3df] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+                  className="flex h-10 shrink-0 items-center gap-2 rounded-md px-1.5 text-left whitespace-nowrap transition hover:bg-[#f1f3ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#588100]"
                   onClick={() => {
                     if (!isAccountMenuOpen) window.dispatchEvent(new Event("applyai:notification-menu-open"));
                     setIsAccountMenuOpen((open) => !open);
@@ -154,14 +154,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <svg aria-hidden="true" className={`size-3.5 text-[#657167] transition-transform ${isAccountMenuOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.7"><path d="m5.5 7.5 4.5 4.5 4.5-4.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
             {isAccountMenuOpen ? (
-              <div className="absolute right-0 top-[calc(100%+0.75rem)] z-20 w-72 overflow-hidden rounded-2xl border border-[#e1ded1] bg-white shadow-[0_18px_45px_rgba(6,43,31,0.16)]" role="menu">
-                <div className="border-b border-[#e8e4d8] px-5 py-4">
+              <div className="absolute right-0 top-[calc(100%+0.75rem)] z-20 w-72 overflow-hidden rounded-xl border border-[#dde2db] bg-white shadow-[0_12px_28px_rgba(17,44,35,0.12)]" role="menu">
+                <div className="border-b border-[#e6eae4] px-5 py-4">
                   <p className="truncate text-sm font-semibold text-[#062b1f]">{user.name}</p>
                   <p className="mt-1 truncate text-sm text-[#657167]">{user.email}</p>
                 </div>
                 <div className="p-2">
                   <Link
-                    className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${pathname === "/app/profile" ? "bg-[#eff3df] text-[#062b1f]" : "text-[#405047] hover:bg-[#fbfaf4] hover:text-[#062b1f]"}`}
+                    className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm font-semibold transition ${pathname === "/app/profile" ? "bg-[#eff3df] text-[#062b1f]" : "text-[#405047] hover:bg-[#f1f3ef] hover:text-[#062b1f]"}`}
                     href="/app/profile"
                     onClick={() => setIsAccountMenuOpen(false)}
                     role="menuitem"
@@ -170,7 +170,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     Profile
                   </Link>
                   <button
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-[#405047] transition hover:bg-[#fbfaf4] hover:text-[#062b1f]"
+                    className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-semibold text-[#405047] transition hover:bg-[#f1f3ef] hover:text-[#062b1f]"
                     onClick={() => { setIsAccountMenuOpen(false); startTour(); }}
                     role="menuitem"
                     type="button"
@@ -179,9 +179,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                     Guide
                   </button>
                 </div>
-                <div className="border-t border-[#e8e4d8] p-2">
+                <div className="border-t border-[#e6eae4] p-2">
                   <button
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-[#b33a2b] transition hover:bg-[#fff7f4]"
+                    className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-semibold text-[#b33a2b] transition hover:bg-[#fff7f4]"
                     onClick={handleLogout}
                     role="menuitem"
                     type="button"

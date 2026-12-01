@@ -18,7 +18,7 @@ import {
 import { motionEase } from "./applications-shared";
 
 const inputBase =
-  "mt-2 w-full rounded-2xl border bg-[#fbfaf4] px-4 text-sm font-medium text-[#062b1f] outline-none transition placeholder:text-[#87917f] focus:border-[#588100] focus:bg-white focus:ring-4 focus:ring-[#a6f20f]/20";
+  "mt-2 w-full rounded-xl border bg-[#fbfaf4] px-4 text-sm font-medium text-[#062b1f] outline-none transition placeholder:text-[#87917f] focus:border-[#588100] focus:bg-white focus:ring-4 focus:ring-[#a6f20f]/20";
 
 function border(error?: string) {
   return error ? "border-[#b33a2b]" : "border-[#d8d5c8]";
@@ -220,7 +220,7 @@ export function ApplicationFormModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         aria-labelledby="application-modal-title"
         aria-modal="true"
-        className="relative w-full max-w-lg rounded-[28px] border border-[#e1ded1] bg-white p-6 shadow-[0_30px_80px_rgba(6,43,31,0.22)] sm:p-8"
+        className="relative w-full max-w-lg rounded-xl border border-[#dde2db] bg-white p-6 shadow-[0_30px_80px_rgba(6,43,31,0.22)] sm:p-8"
         initial={{ opacity: 0, scale: 0.98, y: 10 }}
         onClick={(event) => event.stopPropagation()}
         role="dialog"
@@ -253,7 +253,7 @@ export function ApplicationFormModal({
         </div>
 
         {formError ? (
-          <div className="mt-5 rounded-2xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium leading-6 text-[#8b281f]">
+          <div className="mt-5 rounded-xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium leading-6 text-[#8b281f]">
             {formError}
           </div>
         ) : null}

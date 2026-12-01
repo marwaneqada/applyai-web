@@ -20,7 +20,7 @@ export default async function ProtectedSectionPage({
 
   return (
     <main className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-6 lg:px-8">
-      <section className="rounded-[28px] border border-[#e1ded1] bg-white p-8 shadow-sm">
+      <section className="rounded-xl border border-[#dde2db] bg-white p-8">
         <p className="inline-flex rounded-full border border-[#d9e9c5] bg-[#f2ffd4] px-3 py-1.5 text-xs font-semibold text-[#315000]">
           Protected route
         </p>

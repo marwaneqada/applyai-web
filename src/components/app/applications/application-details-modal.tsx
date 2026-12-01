@@ -23,7 +23,7 @@ export function ApplicationDetailsModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         aria-labelledby="application-details-title"
         aria-modal="true"
-        className="relative w-full max-w-lg rounded-[28px] border border-[#e1ded1] bg-white p-6 shadow-[0_30px_80px_rgba(6,43,31,0.22)] sm:p-8"
+        className="relative w-full max-w-lg rounded-xl border border-[#dde2db] bg-white p-6 shadow-[0_30px_80px_rgba(6,43,31,0.22)] sm:p-8"
         initial={{ opacity: 0, scale: 0.98, y: 10 }}
         onClick={(event) => event.stopPropagation()}
         role="dialog"
@@ -47,7 +47,7 @@ export function ApplicationDetailsModal({
         </div>
 
         {application.origin === "applyai" && application.match ? (
-          <section className="mt-6 rounded-2xl border border-[#e1edbd] bg-[#f7ffdf] p-4" aria-label="Application match score">
+          <section className="mt-6 rounded-xl border border-[#e1edbd] bg-[#f7ffdf] p-4" aria-label="Application match score">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-sm font-semibold text-[#062b1f]">Resume match</h3>
@@ -82,7 +82,7 @@ export function ApplicationDetailsModal({
           </>
         ) : (
           candidateMessage ? (
-            <section className="mt-6 rounded-2xl border border-[#d9e9c5] bg-[#f2ffd4] px-4 py-4" aria-label="Message from the hiring team">
+            <section className="mt-6 rounded-xl border border-[#d9e9c5] bg-[#f2ffd4] px-4 py-4" aria-label="Message from the hiring team">
               <h3 className="text-sm font-semibold text-[#315000]">Message from the hiring team</h3>
               <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#405047]">{candidateMessage}</p>
             </section>

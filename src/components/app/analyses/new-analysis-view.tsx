@@ -25,7 +25,7 @@ type LoadStatus = "loading" | "ready" | "error";
 const MIN_DESCRIPTION_LENGTH = 100;
 
 const inputBase =
-  "mt-2 w-full rounded-2xl border bg-[#fbfaf4] px-4 text-sm font-medium text-[#062b1f] outline-none transition placeholder:text-[#87917f] focus:border-[#588100] focus:bg-white focus:ring-4 focus:ring-[#a6f20f]/20";
+  "mt-2 w-full rounded-xl border bg-[#fbfaf4] px-4 text-sm font-medium text-[#062b1f] outline-none transition placeholder:text-[#87917f] focus:border-[#588100] focus:bg-white focus:ring-4 focus:ring-[#a6f20f]/20";
 
 function fieldBorder(error?: string) {
   return error ? "border-[#b33a2b]" : "border-[#d8d5c8]";
@@ -194,19 +194,19 @@ export function NewAnalysisView() {
 
       {loadStatus === "loading" ? (
         <div
-          className="mt-8 h-72 animate-pulse rounded-[28px] border border-[#e8e4d8] bg-white"
+          className="mt-8 h-72 animate-pulse rounded-xl border border-[#e6eae4] bg-white"
           data-tour="analysis-form"
         />
       ) : null}
 
       {loadStatus === "error" ? (
         <div
-          className="mt-8 rounded-[28px] border border-[#efc8bf] bg-[#fff7f4] p-6 text-center"
+          className="mt-8 rounded-xl border border-[#efc8bf] bg-[#fff7f4] p-6 text-center"
           data-tour="analysis-form"
         >
           <p className="text-sm font-medium text-[#8b281f]">{loadError}</p>
           <button
-            className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] shadow-sm transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+            className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
             onClick={() => void load()}
             type="button"
           >
@@ -217,7 +217,7 @@ export function NewAnalysisView() {
 
       {loadStatus === "ready" && resumes.length === 0 ? (
         <div
-          className="mt-8 rounded-[28px] border border-dashed border-[#d8d5c8] bg-white p-10 text-center"
+          className="mt-8 rounded-xl border border-dashed border-[#d8d5c8] bg-white p-10 text-center"
           data-tour="analysis-form"
         >
           <h2 className="text-base font-semibold text-[#062b1f]">
@@ -237,7 +237,7 @@ export function NewAnalysisView() {
 
       {loadStatus === "ready" && resumes.length > 0 ? (
         <motion.section
-          className="mt-8 rounded-[28px] border border-[#e1ded1] bg-white p-6 shadow-sm sm:p-8"
+          className="mt-8 rounded-xl border border-[#dde2db] bg-white p-6 sm:p-8"
           data-tour="analysis-form"
           {...(reduceMotion
             ? {}
@@ -248,7 +248,7 @@ export function NewAnalysisView() {
               })}
         >
           {formError ? (
-            <div className="mb-6 rounded-2xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium leading-6 text-[#8b281f]">
+            <div className="mb-6 rounded-xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium leading-6 text-[#8b281f]">
               {formError}
             </div>
           ) : null}

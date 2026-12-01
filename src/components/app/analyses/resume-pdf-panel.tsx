@@ -126,7 +126,7 @@ export function ResumePdfPanel({
         : "Download PDF";
 
   return (
-    <section className="mt-6 rounded-[28px] border border-[#e1ded1] bg-white p-6 shadow-sm sm:p-7">
+    <section className="mt-6 rounded-xl border border-[#dde2db] bg-white p-6 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-[#062b1f]">Tailored resume</h2>
@@ -144,7 +144,7 @@ export function ResumePdfPanel({
           return (
             <button
               aria-pressed={isSelected}
-              className={`rounded-2xl border p-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f] ${
+              className={`rounded-xl border p-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f] ${
                 isSelected
                   ? "border-[#588100] bg-[#f5ffe0] ring-4 ring-[#a6f20f]/20"
                   : "border-[#d8d5c8] bg-[#fbfaf4] hover:border-[#b7b29f] hover:bg-white"
@@ -179,7 +179,7 @@ export function ResumePdfPanel({
       {error ? (
         <p
           aria-live="polite"
-          className="mt-4 rounded-2xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium text-[#8b281f]"
+          className="mt-4 rounded-xl border border-[#efc8bf] bg-[#fff7f4] px-4 py-3 text-sm font-medium text-[#8b281f]"
         >
           {error}
         </p>

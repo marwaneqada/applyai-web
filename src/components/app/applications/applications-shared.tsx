@@ -19,7 +19,7 @@ export const statusMeta: Record<
   saved: {
     label: "Saved",
     dotClassName: "bg-[#8a9385]",
-    chipClassName: "border-[#e1ded1] bg-[#f4f2ea] text-[#4a5850]",
+    chipClassName: "border-[#dde2db] bg-[#f4f2ea] text-[#4a5850]",
   },
   applied: {
     label: "Applied",
@@ -95,7 +95,7 @@ export const originMeta: Record<
   external: {
     label: "Tracked externally",
     description: "Added manually for an application made elsewhere.",
-    chipClassName: "border-[#e1ded1] bg-[#f4f2ea] text-[#4a5850]",
+    chipClassName: "border-[#dde2db] bg-[#f4f2ea] text-[#4a5850]",
   },
 };
 

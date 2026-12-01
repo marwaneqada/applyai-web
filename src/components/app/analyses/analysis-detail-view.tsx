@@ -178,16 +178,16 @@ export function AnalysisDetailView({ analysisId }: { analysisId: number }) {
 
       {loadStatus === "loading" ? (
         <div className="mt-6 grid gap-5">
-          <div className="h-28 animate-pulse rounded-[28px] border border-[#e8e4d8] bg-white" />
-          <div className="h-56 animate-pulse rounded-[28px] border border-[#e8e4d8] bg-white" />
+          <div className="h-28 animate-pulse rounded-xl border border-[#e6eae4] bg-white" />
+          <div className="h-56 animate-pulse rounded-xl border border-[#e6eae4] bg-white" />
         </div>
       ) : null}
 
       {loadStatus === "error" ? (
-        <div className="mt-6 rounded-[28px] border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
+        <div className="mt-6 rounded-xl border border-[#efc8bf] bg-[#fff7f4] p-6 text-center">
           <p className="text-sm font-medium text-[#8b281f]">{loadError}</p>
           <button
-            className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] shadow-sm transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
+            className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-[#d8d5c8] bg-[#fbfaf4] px-5 text-sm font-semibold text-[#062b1f] transition hover:border-[#b7b29f] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a6f20f]"
             onClick={() => void load()}
             type="button"
           >
@@ -199,7 +199,7 @@ export function AnalysisDetailView({ analysisId }: { analysisId: number }) {
       {loadStatus === "ready" && analysis ? (
         <>
           <motion.header
-            className="mt-6 rounded-[28px] border border-[#e1ded1] bg-white p-6 shadow-sm sm:p-7"
+            className="mt-6 rounded-xl border border-[#dde2db] bg-white p-6 sm:p-7"
             data-tour="analyses-overview"
             {...(reduceMotion
               ? {}
@@ -236,7 +236,7 @@ export function AnalysisDetailView({ analysisId }: { analysisId: number }) {
           </motion.header>
 
           {isPending && !pollTimedOut ? (
-            <div className="mt-5 rounded-[28px] border border-[#e1ded1] bg-white p-10 text-center shadow-sm">
+            <div className="mt-5 rounded-xl border border-[#dde2db] bg-white p-10 text-center">
               <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#eef4df]">
                 <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#d9e9c5] border-t-[#4a8f16]" />
               </span>
@@ -250,7 +250,7 @@ export function AnalysisDetailView({ analysisId }: { analysisId: number }) {
           ) : null}
 
           {isPending && pollTimedOut ? (
-            <div className="mt-5 rounded-[28px] border border-[#ecdcae] bg-[#fbf3da] p-8 text-center">
+            <div className="mt-5 rounded-xl border border-[#ecdcae] bg-[#fbf3da] p-8 text-center">
               <p className="text-base font-semibold text-[#7a5a12]">
                 This is taking longer than usual
               </p>
@@ -269,7 +269,7 @@ export function AnalysisDetailView({ analysisId }: { analysisId: number }) {
           ) : null}
 
           {analysis.status === "failed" ? (
-            <div className="mt-5 rounded-[28px] border border-[#efc8bf] bg-[#fff7f4] p-8">
+            <div className="mt-5 rounded-xl border border-[#efc8bf] bg-[#fff7f4] p-8">
               <p className="text-base font-semibold text-[#8b281f]">
                 Analysis failed
               </p>
