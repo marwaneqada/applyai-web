@@ -52,6 +52,20 @@ export type HrProfile = {
   joined_at: string | null;
 };
 
+export type GmailConnectionStatus = "active" | "reconnect_required";
+
+export type GmailConnection = {
+  id: number;
+  company_id: number;
+  email: string;
+  status: GmailConnectionStatus;
+  scopes: string[];
+  connected_at: string | null;
+  token_expires_at: string | null;
+  last_synced_at: string | null;
+  last_error: string | null;
+};
+
 export type AppNotification = {
   id: number;
   type: string;
@@ -783,6 +797,44 @@ export async function updateHrProfile(
   });
 
   return response.data;
+}
+
+export async function listGmailConnections(token: string, companyId: number) {
+  const response = await apiRequest<ResourceResponse<GmailConnection[]>>(
+    `/api/hr/companies/${companyId}/gmail-connections`,
+    {
+      method: "GET",
+      token,
+    },
+  );
+
+  return response.data;
+}
+
+export async function startGmailAuthorization(token: string, companyId: number) {
+  const response = await apiRequest<ResourceResponse<{ authorization_url: string }>>(
+    `/api/hr/companies/${companyId}/gmail-connections/authorize`,
+    {
+      method: "POST",
+      token,
+    },
+  );
+
+  return response.data.authorization_url;
+}
+
+export async function disconnectGmailConnection(
+  token: string,
+  companyId: number,
+  connectionId: number,
+) {
+  await apiRequest<void>(
+    `/api/hr/companies/${companyId}/gmail-connections/${connectionId}`,
+    {
+      method: "DELETE",
+      token,
+    },
+  );
 }
 
 export async function listHrJobs(

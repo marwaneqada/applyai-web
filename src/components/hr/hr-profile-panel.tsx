@@ -9,6 +9,7 @@ import {
   type HrProfile,
 } from "@/lib/api";
 import { useAuth } from "@/contexts/auth-context";
+import { HrGmailConnectionsPanel } from "@/components/hr/hr-gmail-connections-panel";
 
 export function HrProfilePanel({
   onCompanyRenamed,
@@ -96,6 +97,7 @@ export function HrProfilePanel({
       ) : null}
 
       {profile ? (
+        <>
         <form className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]" onSubmit={submit}>
           <div className="grid gap-5">
             <label className="text-sm font-semibold text-[#20332a]">
@@ -171,6 +173,8 @@ export function HrProfilePanel({
             </dl>
           </aside>
         </form>
+        <HrGmailConnectionsPanel canManage={profile.can_manage_company} companyId={profile.company.id} />
+        </>
       ) : null}
     </section>
   );
